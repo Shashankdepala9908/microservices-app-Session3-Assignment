@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Microservices App (No Hub)</title>
+<h1>Microservices App (No-Build, No Login)</h1>
+<p>Static page via NGINX. API is proxied at <code>/api</code>.</p>
+<button id="h">/api/health</button> <button id="d">/api/data</button>
+<pre id="out">Click a button…</pre>
+<script>
+const o=document.getElementById('out');
+document.getElementById('h').onclick=async()=>{o.textContent='Loading…';o.textContent=JSON.stringify(await (await fetch('/api/health')).json(),null,2)}
+document.getElementById('d').onclick=async()=>{o.textContent='Loading…';o.textContent=JSON.stringify(await (await fetch('/api/data')).json(),null,2)}
+</script>
